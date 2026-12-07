@@ -34,7 +34,12 @@ executable skyline
   autogen-modules:  Paths_skyline
   build-depends:
     base < 5,
-    skyline
+    binary,
+    bytestring,
+    optparse-applicative,
+    rap,
+    skyline,
+    wav
 
 test-suite test
   default-language: Haskell2010

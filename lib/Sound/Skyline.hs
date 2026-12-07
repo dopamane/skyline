@@ -7,7 +7,7 @@ import Data.List
 skyline
   :: Int -- ^ width
   -> Int -- ^ height
-  -> [Double] -- ^ [-1,1] audio signal
+  -> [Double] -- ^ audio @[-1,1]@
   -> String
 skyline w h s = unlines $ transpose $ blocks $ cols (delta h) $ minmax (bucketSize w s) s
 

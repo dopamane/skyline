@@ -16,10 +16,9 @@ main = do
     progDesc "audio visualizer"
   rap <- runGet getRap <$> maybe BS.getContents BS.readFile iM
   wav <- either fail return $ toWav rap
-  sound <- case wav of
-    Wav [Fmt _, Aud io] -> return io
+  case wav of
+    Wav [Fmt _, Aud io] -> putStrLn $ skyline w h io
     _ -> fail "malformed wav file"
-  putStrLn $ skyline w h sound
 
 parser :: Parser (Int, Int, Maybe FilePath)
 parser = (,,)

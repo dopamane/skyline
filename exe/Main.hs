@@ -11,7 +11,7 @@ import Sound.Skyline
 
 main :: IO ()
 main = do
-  iM <- customExecParser (prefs $ showHelpOnError <> showHelpOnEmpty) $
+  (w,h,iM) <- customExecParser (prefs $ showHelpOnError <> showHelpOnEmpty) $
     info (parser <**> simpleVersioner (showVersion version) <**> helper) $
     progDesc "audio visualizer"
   rap <- runGet getRap <$> maybe BS.getContents BS.readFile iM
@@ -19,8 +19,13 @@ main = do
   sound <- case wav of
     Wav [Fmt _, Aud io] -> return io
     _ -> fail "malformed wav file"
-  putStrLn $ skyline 80 20 sound
+  putStrLn $ skyline w h sound
 
-parser :: Parser (Maybe FilePath)
-parser = optional $ strArgument $ metavar "FILE" <>
-  completer (bashCompleter "file") <> help "input file otherwise STDIN"
+parser :: Parser (Int, Int, Maybe FilePath)
+parser = (,,)
+  <$> option auto (long "width" <> metavar "INT" <> value 80 <> showDefault <>
+      help "char width")
+  <*> option auto (long "height" <> metavar "INT" <> value 24 <> showDefault <>
+      help "char height")
+  <*> optional (strArgument $ metavar "FILE" <>
+      completer (bashCompleter "file") <> help "input file otherwise STDIN")

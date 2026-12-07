@@ -13,7 +13,7 @@ import Test.Tasty.Golden
 
 main :: IO ()
 main = getDataDir >>= \ddir -> defaultMain $ testGroup "Skyline"
-  [ goldenVsString "hello" (ddir </> "hello" <.> "sky") $ do
+  [ goldenVsString "hello" (ddir </> "hello" <.> "txt") $ do
     bs <- BS.readFile $ ddir </> "hello" <.> "wav"
     wv <- either fail return $ toWav $ runGet getRap bs
     case wv of

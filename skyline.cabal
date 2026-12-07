@@ -60,4 +60,5 @@ test-suite test
     skyline,
     tasty,
     tasty-golden,
+    text,
     wav

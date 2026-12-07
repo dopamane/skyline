@@ -2,8 +2,9 @@ module Main (main) where
 
 import Data.Binary.Get
 import qualified Data.ByteString.Lazy as BS
-import qualified Data.ByteString.Lazy.Char8 as BSC
 import Data.Rap
+import Data.String
+import Data.Text.Encoding
 import Data.Wav
 import Paths_skyline
 import Sound.Skyline
@@ -17,6 +18,6 @@ main = getDataDir >>= \ddir -> defaultMain $ testGroup "Skyline"
     bs <- BS.readFile $ ddir </> "hello" <.> "wav"
     wv <- either fail return $ toWav $ runGet getRap bs
     case wv of
-      Wav [_, Aud io] -> return $ BSC.pack $ unlines ["```", skyline 80 24 io, "```"]
+      Wav [_, Aud io] -> return $ BS.fromStrict $ encodeUtf8 $ fromString $ unlines ["```", skyline 80 24 io, "```"]
       _ -> fail "malformed wav file"
   ]

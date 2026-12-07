@@ -13,10 +13,10 @@ import Test.Tasty.Golden
 
 main :: IO ()
 main = getDataDir >>= \ddir -> defaultMain $ testGroup "Skyline"
-  [ goldenVsString "hello" (ddir </> "hello" <.> "txt") $ do
+  [ goldenVsString "hello" (ddir </> "hello" <.> "md") $ do
     bs <- BS.readFile $ ddir </> "hello" <.> "wav"
     wv <- either fail return $ toWav $ runGet getRap bs
     case wv of
-      Wav [_, Aud io] -> return $ BSC.pack $ skyline 80 24 io
+      Wav [_, Aud io] -> return $ BSC.pack $ unlines ["```", skyline 80 24 io, "```"]
       _ -> fail "malformed wav file"
   ]

@@ -12,6 +12,8 @@ category:           Sound
 build-type:         Simple
 extra-doc-files:    CHANGELOG.md
                     README.md
+data-dir:           data
+data-files:         *.wav
 
 source-repository head
   type: git
@@ -51,4 +53,11 @@ test-suite test
   autogen-modules:  Paths_skyline
   build-depends:
     base < 5,
-    skyline
+    binary,
+    bytestring,
+    filepath,
+    rap,
+    skyline,
+    tasty,
+    tasty-golden,
+    wav
